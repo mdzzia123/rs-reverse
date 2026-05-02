@@ -1,5 +1,14 @@
 # 任务收集
 
+## ticket.sxhm.com（待完成）
+
+`sxhm-investigation.js` 中包含对 https://ticket.sxhm.com/quickticket/index.html
+的研究记录。该站点cookie键名以 `P` 结尾（yrLQQyDMDE1ZP），并且用户提供的实际cookie
+长度约 471 字符（约 350 字节加密数据），明显超过当前 lens=166 适配器最大长度。
+
+后续需要在浏览器/sdenv中抓取真实 basearr 字节序列后再补全 `getBasearr` 实现。
+
+
 # U12116655340
 
 代码还原： numToNumarr4(r2mkaTime + runTime - startTime)
