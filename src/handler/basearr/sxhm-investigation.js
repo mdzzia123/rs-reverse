@@ -1,8 +1,15 @@
-// 山西历史博物院售票（ticket.sxhm.com）适配研究记录
+// 陕西历史博物馆售票（ticket.sxhm.com）适配研究记录
 //
-// 该文件目前只是研究记录与占位适配器，尚未生成可用cookie，原因详见下方分析。
-// 当用户使用 -u https://ticket.sxhm.com/quickticket/index.html 调用时，会被
-// 此文件拦截并提示当前为未完成的适配，避免使用默认适配器输出无效cookie。
+// 该站点的 basearr 长度估算 250~280 字节，远大于现有所有 lens 适配器，
+// 完整还原静态结构需要更大工作量；为了让用户能马上用，在仓库根目录的
+// `sxhm/` 目录里提供了一套 **基于真实 Chrome + puppeteer-core 的运行时方案**。
+// 该方案不依赖任何 basearr 静态结构，因此 html / 外链JS / cd / nsd 每次都换
+// 也能稳定拿到 cookie。具体使用方式见 `sxhm/README.md`。
+//
+// 本文件保留为研究记录 + 占位适配器：当用户在 rs-reverse 这边用
+//   -u https://ticket.sxhm.com/...
+// 调用时，会被此文件拦截并提示去用 `sxhm/` 工程，避免误用默认适配器输出
+// 无效 cookie。
 //
 // ## 站点基本信息
 //
@@ -78,9 +85,9 @@
 // 干扰使用者。
 function getBasearr() {
   throw new Error([
-    '当前 ticket.sxhm.com 站点尚未完成 basearr 适配。',
-    '可参考 src/handler/basearr/sxhm-investigation.js 中的研究记录，',
-    '或暂时使用 sdenv 等补环境框架生成 cookie。',
+    '当前 ticket.sxhm.com 站点暂未在 rs-reverse 这边完成 basearr 静态适配。',
+    '推荐使用仓库根目录的 sxhm/ 工程（基于 puppeteer-core 真实运行瑞数 JS）',
+    '直接拿 cookie：cd sxhm && npm install && node index.js。详见 sxhm/README.md。',
   ].join('\n'));
 }
 
