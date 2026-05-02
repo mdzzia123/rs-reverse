@@ -1,0 +1,14 @@
+{
+  "name": "sxhm-cookie-runner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ticket.sxhm.com 瑞数 cookie 自动获取（基于 puppeteer-core 真实运行动态JS）",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "demo": "node demo.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
